@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RK Choco Distributors</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#fff5f5}
+header{background:#4a1d1d;color:white;padding:18px 25px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+header h1{font-size:22px} header h1 span{color:#ffcc00}
+nav a{color:white;text-decoration:none;margin:0 12px;font-weight:600}
+.hero{background:linear-gradient(135deg,#4a1d1d,#8b2e2e);color:white;text-align:center;padding:50px 20px}
+.hero h2{font-size:36px} .hero p{margin:12px 0;opacity:.9}
+.hero button{background:#ffcc00;border:none;padding:12px 25px;border-radius:25px;font-weight:700;cursor:pointer;margin-top:10px}
+.container{max-width:1100px;margin:auto;padding:20px}
+h2.title{margin:20px 0;text-align:center;color:#4a1d1d}
+.filters{text-align:center;margin-bottom:20px}
+.filters button{padding:8px 18px;margin:5px;border:1px solid #4a1d1d;background:white;border-radius:20px;cursor:pointer}
+.filters button.active,.filters button:hover{background:#4a1d1d;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,.1);text-align:center;padding-bottom:15px}
+.card img{width:100%;height:180px;object-fit:cover}
+.card h3{margin:10px 0 5px} .card p{color:#777;font-size:14px}
+.price{font-size:20px;font-weight:800;color:#4a1d1d;margin:8px}
+.card button{background:#4a1d1d;color:white;border:none;padding:10px 20px;border-radius:20px;cursor:pointer}
+.card button:hover{background:#ffcc00;color:black}
+.cart-box{background:white;padding:20px;border-radius:15px;margin-top:30px;box-shadow:0 5px 15px rgba(0,0,0,.1)}
+.cart-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}
+.order-btn{width:100%;background:#25D366;color:white;border:none;padding:14px;border-radius:10px;font-size:16px;font-weight:700;margin-top:15px;cursor:pointer}
+footer{background:#4a1d1d;color:white;text-align:center;padding:20px;margin-top:30px}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
+@media(max-width:600px){nav{display:none} .hero h2{font-size:26px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🍫 RK <span>CHOCO</span> DISTRIBUTORS</h1>
+<nav><a href="#">Home</a><a href="#products">Products</a><a href="#cart">Cart (<span id="cartCount">0</span>)</a></nav>
+</header>
+
+<div class="hero">
+<h2>Premium Chocolates, Delivered Fresh!</h2>
+<p>Explore Chocolate Products & Manage Your Orders Online - Easy & Convenient</p>
+<button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now →</button>
+</div>
+
+<div class="container" id="products">
+<h2 class="title">🍫 Explore Our Chocolates</h2>
+<div class="filters">
+<button class="active" onclick="filterP('All',this)">All</button>
+<button onclick="filterP('Dairy',this)">Dairy Milk</button>
+<button onclick="filterP('KitKat',this)">KitKat</button>
+<button onclick="filterP('Premium',this)">Premium</button>
+</div>
+<div class="grid" id="productGrid"></div>
+
+<div class="cart-box" id="cart">
+<h2>🛒 Your Cart & Order</h2>
+<div id="cartItems"><p style="text-align:center;color:#888;padding:15px">Cart is empty. Add chocolates!</p></div>
+<h3 style="margin-top:15px">Total: ₹<span id="total">0</span></h3>
+<input type="text" id="custName" placeholder="Your Name">
+<input type="text" id="custPhone" placeholder="Phone Number">
+<input type="text" id="custAddress" placeholder="Delivery Address - Village / Town">
+<button class="order-btn" onclick="placeOrder()">📦 Place Order on WhatsApp</button>
+<p style="text-align:center;font-size:13px;color:#777;margin-top:10px">Customer Portal • Order History • Profile Management</p>
+</div>
+</div>
+
+<footer>
+<h3>RK Choco Distributors</h3>
+<p>Full Stack Web Application | React.js | Spring Boot | MySQL</p>
+<p style="margin-top:8px;opacity:.7">© 2026 RK Choco Distributors. All Rights Reserved.</p>
+</footer>
+
+<script>
+const products=[
+{name:"Dairy Milk Silk",cat:"Dairy",price:180,img:"https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=500"},
+{name:"Dairy Milk Classic",cat:"Dairy",price:50,img:"https://images.unsplash.com/photo-1511381939415-e44015466834?w=500"},
+{name:"KitKat 4 Finger",cat:"KitKat",price:40,img:"https://images.unsplash.com/photo-1582056391359-6b0e5c2d0c1e?w=500"},
+{name:"KitKat Chunky",cat:"KitKat",price:60,img:"https://images.unsplash.com/photo-1610453726917-c1b6b0b1e3a5?w=500"},
+{name:"Ferrero Rocher (16 pc)",cat:"Premium",price:599,img:"https://images.unsplash.com/photo-1548907040-4baa42d10919?w=500"},
+{name:"5 Star",cat:"Dairy",price:20,img:"https://images.unsplash.com/photo-1575377222312-dd1a63a2e690?w=500"},
+{name:"Munch",cat:"Dairy",price:20,img:"https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?w=500"},
+{name:"Dark Chocolate Premium",cat:"Premium",price:299,img:"https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=500"},
+];
+let cart=[];
+function render(filter="All"){
+  let list = filter=="All"? products : products.filter(p=>p.cat==filter);
+  document.getElementById('productGrid').innerHTML = list.map((p,i)=>`
+  <div class="card">
+    <img src="${p.img}">
+    <h3>${p.name}</h3><p>${p.cat} • In Stock</p>
+    <div class="price">₹${p.price}</div>
+    <button onclick="addToCart(${products.indexOf(p)})">Add to Cart +</button>
+  </div>`).join('');
+}
+function filterP(cat,btn){
+  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); render(cat);
+}
+function addToCart(idx){
+  cart.push(products[idx]); updateCart();
+  alert(products[idx].name+" added to cart!");
+}
+function updateCart(){
+  document.getElementById('cartCount').innerText=cart.length;
+  let total=cart.reduce((s,p)=>s+p.price,0);
+  document.getElementById('total').innerText=total;
+  if(cart.length==0){document.getElementById('cartItems').innerHTML='<p style="text-align:center;color:#888;padding:15px">Cart is empty. Add chocolates!</p>'; return;}
+  document.getElementById('cartItems').innerHTML=cart.map((p,i)=>`<div class="cart-item"><span>${p.name}</span><b>₹${p.price} <span onclick="cart.splice(${i},1);updateCart()" style="color:red;cursor:pointer;margin-left:10px">✕</span></b></div>`).join('');
+}
+function placeOrder(){
+  let name=document.getElementById('custName').value;
+  let phone=document.getElementById('custPhone').value;
+  let addr=document.getElementById('custAddress').value;
+  if(!name||!phone||!addr){alert("Please fill Name, Phone & Address!");return;}
+  if(cart.length==0){alert("Cart is empty!");return;}
+  let total=document.getElementById('total').innerText;
+  let msg=`Hello RK Choco Distributors!%0A%0A*New Order*%0AName: ${name}%0APhone: ${phone}%0AAddress: ${addr}%0A%0AItems:%0A`+cart.map(p=>`- ${p.name} - Rs.${p.price}`).join('%0A')+`%0A%0A*Total: Rs.${total}*`;
+  window.open(`https://wa.me/919999999999?text=${msg}`,'_blank');
+  alert("Order Placed Successfully! Thank you "+name);
+}
+render();
+</script>
+</body>
+</html>
