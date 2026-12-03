@@ -119,7 +119,7 @@ function placeOrder(){
   if(cart.length==0){alert("Cart is empty!");return;}
   let total=document.getElementById('total').innerText;
   let msg=`Hello RK Choco Distributors!%0A%0A*New Order*%0AName: ${name}%0APhone: ${phone}%0AAddress: ${addr}%0A%0AItems:%0A`+cart.map(p=>`- ${p.name} - Rs.${p.price}`).join('%0A')+`%0A%0A*Total: Rs.${total}*`;
-  window.open(`https://wa.me/919999999999?text=${msg}`,'_blank');
+  window.open(`https://wa.me/919110233697?text=${msg}`,'_blank');
   alert("Order Placed Successfully! Thank you "+name);
 }
 render();
