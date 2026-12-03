@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -12,7 +12,7 @@ body{background:#fff5f5}
 .login-box h1{color:#4a1d1d;font-size:24px}
 .login-box p{color:#888;font-size:14px;margin:8px 0 15px}
 input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
-.login-btn{width:100%;background:#4a1d1d;color:white;border:none;padding:14px;border-radius:10px;font-size:16px;font-weight:700;margin-top:10px}
+.login-btn{width:100%;background:#4a1d1d;color:white;border:none;padding:14px;border-radius:10px;font-size:16px;font-weight:700;margin-top:10px;cursor:pointer}
 .demo-box{background:#fff8e1;padding:10px;border-radius:10px;font-size:13px;margin-top:15px;color:#555}
 header{background:#4a1d1d;color:white;padding:18px 25px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
 header h1{font-size:22px} header h1 span{color:#ffcc00}
@@ -43,35 +43,37 @@ footer{background:#4a1d1d;color:white;text-align:center;padding:20px;margin-top:
     <div style="font-size:50px">🍫</div>
     <h1>RK CHOCO DISTRIBUTORS</h1>
     <p>Login to Continue</p>
-    <input type="text" id="loginName" value="Nithin">
-    <input type="password" id="loginPass" value="1234">
+    <input type="text" id="loginName" placeholder="Enter Your Name">
+    <input type="password" id="loginPass" placeholder="Enter Password">
     <button class="login-btn" onclick="doLogin()">Login →</button>
     <div class="demo-box">Demo Login<br><b>Name:</b> Nithin<br><b>Password:</b> 1234</div>
   </div>
 </div>
 <div id="mainSite" style="display:none">
 <header><h1>🍫 RK <span>CHOCO</span> DISTRIBUTORS</h1><nav><a href="#">Home</a><a href="#products">Products</a><a href="#cart">Cart (<span id="cartCount">0</span>)</a><a href="#" onclick="doLogout()">Logout</a></nav></header>
-<div class="hero"><h2>Premium Chocolates, Delivered Fresh!</h2><p>Welcome <b>Nithin</b>! Explore Chocolate Products & Manage Your Orders Online</p><button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now →</button></div>
+<div class="hero"><h2>Premium Chocolates, Delivered Fresh!</h2><p>Welcome <b id="welcomeName">User</b>! Explore Chocolate Products & Manage Your Orders Online</p><button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now →</button></div>
 <div class="container" id="products"><h2 class="title">🍫 Explore Our Chocolates</h2>
 <div class="filters"><button class="active" onclick="filterP('All',this)">All</button><button onclick="filterP('Dairy',this)">Dairy Milk</button><button onclick="filterP('KitKat',this)">KitKat</button><button onclick="filterP('Premium',this)">Premium</button></div>
 <div class="grid" id="productGrid"></div>
 <div class="cart-box" id="cart"><h2>🛒 Your Cart & Order</h2><div id="cartItems"><p style="text-align:center;color:#888;padding:15px">Cart is empty. Add chocolates!</p></div><h3 style="margin-top:15px">Total: ₹<span id="total">0</span></h3>
-<input type="text" id="custName" value="Nithin"><input type="text" id="custPhone" value="9120233697"><input type="text" id="custAddress" value="Ananthapur">
+<input type="text" id="custName" placeholder="Enter Your Name">
+<input type="text" id="custPhone" placeholder="Enter Phone Number">
+<input type="text" id="custAddress" placeholder="Enter Delivery Address">
 <button class="order-btn" onclick="placeOrder()">📦 Place Order on WhatsApp</button></div></div>
 <footer><h3>RK Choco Distributors</h3><p>Full Stack Web Application | React.js | Spring Boot | MySQL</p><p style="margin-top:8px;opacity:.7">© 2026 RK Choco Distributors. All Rights Reserved.</p></footer>
 </div>
 <script>
 const products=[{name:"Dairy Milk Silk",cat:"Dairy",price:180,img:"https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=500"},{name:"Dairy Milk Classic",cat:"Dairy",price:50,img:"https://images.unsplash.com/photo-1511381939415-e44015466834?w=500"},{name:"KitKat 4 Finger",cat:"KitKat",price:40,img:"https://images.unsplash.com/photo-1582056391359-6b0e5c2d0c1e?w=500"},{name:"KitKat Chunky",cat:"KitKat",price:60,img:"https://images.unsplash.com/photo-1610453726917-c1b6b0b1e3a5?w=500"},{name:"Ferrero Rocher (16 pc)",cat:"Premium",price:599,img:"https://images.unsplash.com/photo-1548907040-4baa42d10919?w=500"},{name:"5 Star",cat:"Dairy",price:20,img:"https://images.unsplash.com/photo-1575377222312-dd1a63a2e690?w=500"},{name:"Munch",cat:"Dairy",price:20,img:"https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?w=500"},{name:"Dark Chocolate Premium",cat:"Premium",price:299,img:"https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=500"}];
-let cart=[];
-function doLogin(){let n=document.getElementById('loginName').value.trim();let p=document.getElementById('loginPass').value.trim();if(n.toLowerCase()=="nithin"&&p=="1234"){document.getElementById('loginScreen').style.display='none';document.getElementById('mainSite').style.display='block';}else{alert("Login: Nithin / 1234");}}
-function doLogout(){document.getElementById('loginScreen').style.display='flex';document.getElementById('mainSite').style.display='none';}
+let cart=[]; let loggedUser="";
+function doLogin(){let n=document.getElementById('loginName').value.trim();let p=document.getElementById('loginPass').value.trim();if(n==""||p==""){alert("Please Enter Name and Password!");return;}if(n.toLowerCase()=="nithin"&&p=="1234"){loggedUser=n;document.getElementById('welcomeName').innerText=n;document.getElementById('custName').value=n;document.getElementById('loginScreen').style.display='none';document.getElementById('mainSite').style.display='block';}else{alert("Wrong Login! Use Nithin / 1234");}}
+function doLogout(){document.getElementById('loginName').value="";document.getElementById('loginPass').value="";document.getElementById('loginScreen').style.display='flex';document.getElementById('mainSite').style.display='none';}
 function render(f="All"){let l=f=="All"?products:products.filter(p=>p.cat==f);document.getElementById('productGrid').innerHTML=l.map(p=>`<div class="card"><img src="${p.img}"><h3>${p.name}</h3><p>${p.cat} • In Stock</p><div class="price">₹${p.price}</div><button onclick="addToCart(${products.indexOf(p)})">Add to Cart +</button></div>`).join('');}
 function filterP(c,b){document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(c);}
 function addToCart(i){cart.push(products[i]);updateCart();}
 function updateCart(){document.getElementById('cartCount').innerText=cart.length;let t=cart.reduce((s,p)=>s+p.price,0);document.getElementById('total').innerText=t;if(cart.length==0){document.getElementById('cartItems').innerHTML='<p style="text-align:center;color:#888;padding:15px">Cart is empty. Add chocolates!</p>';return;}document.getElementById('cartItems').innerHTML=cart.map((p,i)=>`<div class="cart-item"><span>${p.name}</span><b>₹${p.price} <span onclick="cart.splice(${i},1);updateCart()" style="color:red;cursor:pointer;margin-left:10px">✕</span></b></div>`).join('');}
-function placeOrder(){let n=document.getElementById('custName').value;let ph=document.getElementById('custPhone').value;let a=document.getElementById('custAddress').value;if(!n||!ph||!a){alert("Fill details!");return;}if(cart.length==0){alert("Cart is empty!");return;}let t=document.getElementById('total').innerText;let m=`Hello RK Choco!%0AName:${n}%0APhone:${ph}%0AAddress:${a}%0AItems:%0A`+cart.map(p=>`- ${p.name} - Rs.${p.price}`).join('%0A')+`%0A Total: Rs.${t}`;window.open(`https://wa.me/919120233697?text=${m}`,'_blank');showSuccess();}
+function placeOrder(){let n=document.getElementById('custName').value.trim();let ph=document.getElementById('custPhone').value.trim();let a=document.getElementById('custAddress').value.trim();if(!n||!ph||!a){alert("Please Enter Name, Phone and Address!");return;}if(cart.length==0){alert("Cart is empty!");return;}let t=document.getElementById('total').innerText;let m=`Hello RK Choco!%0AName:${n}%0APhone:${ph}%0AAddress:${a}%0AItems:%0A`+cart.map(p=>`- ${p.name} - Rs.${p.price}`).join('%0A')+`%0A Total: Rs.${t}`;window.open(`https://wa.me/919120233697?text=${m}`,'_blank');showSuccess(n,ph,a);}
 render();
 </script>
-<div id="successPopup" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999;justify-content:center;align-items:center;"><div style="background:white;padding:30px;border-radius:20px;text-align:center;max-width:350px;margin:20px;"><div style="font-size:60px;">✅</div><h2 style="color:#2ecc71;margin:10px 0;">Your Order is Successful!</h2><p>Thank you <b>Nithin</b> for shopping with<br><b>RK Choco Distributors!</b></p><p style="color:#888;">Delivery to: Ananthapur<br>Phone: 9120233697</p><button onclick="closeSuccess()" style="background:#2ecc71;color:white;border:none;padding:12px 30px;border-radius:10px;font-size:16px;margin-top:10px;">Continue Shopping</button></div></div>
-<script>function showSuccess(){document.getElementById('successPopup').style.display='flex';cart=[];updateCart();}function closeSuccess(){document.getElementById('successPopup').style.display='none';}</script>
+<div id="successPopup" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999;justify-content:center;align-items:center;"><div style="background:white;padding:30px;border-radius:20px;text-align:center;max-width:350px;margin:20px;"><div style="font-size:60px;">✅</div><h2 style="color:#2ecc71;margin:10px 0;">Your Order is Successful!</h2><p>Thank you <b id="successName">User</b> for shopping with<br><b>RK Choco Distributors!</b></p><p style="color:#888;">Delivery to: <span id="successAddress">-</span><br>Phone: <span id="successPhone">-</span></p><button onclick="closeSuccess()" style="background:#2ecc71;color:white;border:none;padding:12px 30px;border-radius:10px;font-size:16px;margin-top:10px;">Continue Shopping</button></div></div>
+<script>function showSuccess(n,ph,a){document.getElementById('successName').innerText=n;document.getElementById('successPhone').innerText=ph;document.getElementById('successAddress').innerText=a;document.getElementById('successPopup').style.display='flex';cart=[];updateCart();document.getElementById('custName').value="";document.getElementById('custPhone').value="";document.getElementById('custAddress').value="";}function closeSuccess(){document.getElementById('successPopup').style.display='none';}</script>
 </body></html>
